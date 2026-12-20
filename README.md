@@ -21,12 +21,12 @@ npm run preview
 ## Estrutura
 
 - `src/layouts/AppLayout.tsx`: navegação, cabeçalho, rodapé e acessibilidade na troca de páginas.
-- `src/pages/`: início, salário, fusos e página não encontrada.
+- `src/pages/`: início, salário, fusos, JSON e página não encontrada.
 - `src/components/`: ícones e estrutura compartilhada de prévia das ferramentas.
 - `src/index.css`: estilos globais.
 - `src/App.css`: layout e adaptações para telas menores.
 
-Rotas: `/`, `/salary` e `/timezones`. URLs desconhecidas mostram uma página 404 dentro da aplicação.
+Rotas: `/`, `/salary`, `/timezones` e `/json`. URLs desconhecidas mostram uma página 404 dentro da aplicação.
 
 A calculadora de salário está funcional: valores anuais, mensais, semanais e por hora; jornada ajustável; BRL → BRL; oito moedas; cotação diária, cache local e taxa manual. O conversor de fusos também está funcional, com conversão por data e comparação de jornadas.
 
@@ -38,11 +38,9 @@ A API https://open.er-api.com/v6/latest/BRL é consultada apenas para moedas dif
 
 Testes usam o executor nativo do Node 24, sem dependências adicionais, e cobrem períodos, limites, formato numérico, câmbio e falhas de rede/cache.
 
-## Publicação futura
+## Publicação
 
-O build gera `dist/`. Como a navegação usa BrowserRouter, configure a hospedagem estática para servir `index.html` nas rotas da aplicação (fallback SPA). Isso permite acessar e recarregar `/salary` e `/timezones` diretamente. Nenhuma publicação faz parte desta etapa.
-
-Referência: https://reactrouter.com/start/declarative/routing
+Em produção em [tools.gaqtech.dev](https://tools.gaqtech.dev). O build gera `dist/`. Como a navegação usa BrowserRouter, a hospedagem serve `index.html` nas rotas da aplicação (fallback SPA), o que permite acessar e recarregar `/salary`, `/timezones` e `/json` diretamente.
 
 ## Fusos e jornadas
 
